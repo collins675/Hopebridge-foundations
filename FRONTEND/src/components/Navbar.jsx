@@ -23,6 +23,7 @@ function Navbar() {
         <Link to="/rehabilitation" style={styles.link}>Rehabilitation</Link>
         <Link to="/education" style={styles.link}>Education</Link>
         <Link to="/donations" style={styles.link}>Donations</Link>
+        <Link to="/contact" style={styles.link}>Contact</Link>
         <button onClick={handleLogout} style={styles.logoutButton}>Logout</button>
       </div>
     </nav>
