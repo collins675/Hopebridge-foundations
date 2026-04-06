@@ -11,6 +11,7 @@ const rehabRoutes = require("./routes/rehabilitation");
 const statsRoutes = require("./routes/stats");
 const educationRoutes = require("./routes/education");
 const donationsRoutes = require("./routes/donations");
+const contactRoutes = require("./routes/contact");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/api/rehabilitation", rehabRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/education", educationRoutes);
 app.use("/api/donations", donationsRoutes);
+app.use("/api/contact", contactRoutes);
 
 // Test route
 app.get("/", (req, res) => {

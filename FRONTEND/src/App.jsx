@@ -7,6 +7,7 @@ import ChildRegistration from "./components/ChildRegistration";
 import RehabilitationTracking from "./components/RehabilitationTracking";
 import EducationEnrollment from "./components/EducationEnrollment";
 import Donations from "./components/Donations";
+import Contact from "./components/Contact";
 import Login from "./components/Login";
 
 // Protected Route Component
@@ -57,6 +58,14 @@ function App() {
             <>
               <Navbar />
               <Donations />
+            </>
+          </ProtectedRoute>
+        } />
+        <Route path="/contact" element={
+          <ProtectedRoute>
+            <>
+              <Navbar />
+              <Contact />
             </>
           </ProtectedRoute>
         } />
