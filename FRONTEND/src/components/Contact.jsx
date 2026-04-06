@@ -10,9 +10,34 @@ const INITIAL_FORM = {
 };
 
 const SOCIAL_LINKS = [
-    { name: "Facebook", url: "https://www.facebook.com/" },
-    { name: "Instagram", url: "https://www.instagram.com/" },
-    { name: "YouTube", url: "https://www.youtube.com/" },
+    {
+        name: "Facebook",
+        url: "https://www.facebook.com/",
+        icon: (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.99h-2.54v-2.888h2.54V9.797c0-2.507 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.242 0-1.63.772-1.63 1.562v1.875h2.773l-.443 2.888h-2.33v6.99C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+        ),
+    },
+    {
+        name: "Instagram",
+        url: "https://www.instagram.com/",
+        icon: (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M7.75 2h8.5C19.55 2 22 4.45 22 7.75v8.5C22 19.55 19.55 22 16.25 22h-8.5C4.45 22 2 19.55 2 16.25v-8.5C2 4.45 4.45 2 7.75 2zm0 1.5C5.4 3.5 3.5 5.4 3.5 7.75v8.5c0 2.35 1.9 4.25 4.25 4.25h8.5c2.35 0 4.25-1.9 4.25-4.25v-8.5c0-2.35-1.9-4.25-4.25-4.25h-8.5z" />
+                <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 1.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm5.75-.88a1.13 1.13 0 100 2.25 1.13 1.13 0 000-2.25z" />
+            </svg>
+        ),
+    },
+    {
+        name: "YouTube",
+        url: "https://www.youtube.com/",
+        icon: (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M21.8 7.04a2.51 2.51 0 00-1.76-1.76C18.59 5 12 5 12 5s-6.59 0-8.04.28A2.51 2.51 0 001.95 7.04 26.05 26.05 0 001 12a26.05 26.05 0 00.95 4.96 2.51 2.51 0 001.76 1.76C5.41 19 12 19 12 19s6.59 0 8.04-.28a2.51 2.51 0 001.76-1.76A26.05 26.05 0 0023 12a26.05 26.05 0 00-.95-4.96zM9.75 15.02V8.98l5.5 3.02-5.5 3.02z" />
+            </svg>
+        ),
+    },
 ];
 
 const validate = (values) => {
@@ -45,24 +70,24 @@ function Contact() {
         setStatus("");
     };
 
-const onSubmit = async (e) => {
-    e.preventDefault();
-    const newErrors = validate(form);
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      setStatus("Please fix validation issues before submitting.");
-      return;
-    }
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        const newErrors = validate(form);
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            setStatus("Please fix validation issues before submitting.");
+            return;
+        }
 
-    try {
-      await API.post("/contact", form);
-      setStatus("Thank you! Your message has been sent successfully.");
-      setForm(INITIAL_FORM);
-      setErrors({});
-    } catch (error) {
-      console.error("Error sending message:", error);
-      setStatus("Sorry, there was an error sending your message. Please try again.");
-    }
+        try {
+            await API.post("/contact", form);
+            setStatus("Thank you! Your message has been sent successfully.");
+            setForm(INITIAL_FORM);
+            setErrors({});
+        } catch (error) {
+            console.error("Error sending message:", error);
+            setStatus("Sorry, there was an error sending your message. Please try again.");
+        }
     };
 
     return (
@@ -83,7 +108,7 @@ const onSubmit = async (e) => {
                         value={form.name}
                         onChange={onChange}
                         style={styles.input}
-                        placeholder="Jane Doe"
+                        placeholder=""
                         aria-invalid={Boolean(errors.name)}
                     />
                     {errors.name && <span style={styles.errorText}>{errors.name}</span>}
@@ -96,7 +121,7 @@ const onSubmit = async (e) => {
                         value={form.email}
                         onChange={onChange}
                         style={styles.input}
-                        placeholder="jane@example.com"
+                        placeholder=""
                         aria-invalid={Boolean(errors.email)}
                     />
                     {errors.email && <span style={styles.errorText}>{errors.email}</span>}
@@ -131,11 +156,12 @@ const onSubmit = async (e) => {
 
                 <div style={styles.socialSection}>
                     <h3 style={styles.socialTitle}>Social Media</h3>
-                    <p style={styles.socialText}>Connect with us on these platforms for updates and videos.</p>
+                    <p style={styles.socialText}>Follow us on these platforms for updates and videos.</p>
                     <ul style={styles.socialList}>
                         {SOCIAL_LINKS.map((item) => (
                             <li key={item.name} style={styles.socialItem}>
                                 <a href={item.url} target="_blank" rel="noopener noreferrer" style={styles.socialLink}>
+                                    <span style={styles.socialIcon}>{item.icon}</span>
                                     {item.name}
                                 </a>
                             </li>
@@ -251,14 +277,24 @@ const styles = {
     },
     socialItem: {},
     socialLink: {
-        display: "inline-block",
-        padding: "7px 14px",
-        borderRadius: 8,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "10px 16px",
+        borderRadius: 10,
         background: "#eef2ff",
         color: "#1e3a8a",
         textDecoration: "none",
         fontWeight: 600,
         boxShadow: "0 2px 7px rgba(15, 23, 42, 0.1)",
+    },
+    socialIcon: {
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: 22,
+        height: 22,
+        color: "#1e3a8a",
     },
     videoEmbedWrapper: {
         marginTop: 16,
